@@ -1,0 +1,3 @@
+# Netlify Redirects for PKC Timbers & Hardwares
+# Canonical root redirection to prevent duplicate indexing
+/index.html    /    301!

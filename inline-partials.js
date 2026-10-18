@@ -4,8 +4,8 @@ const path = require('path');
 const headerPath = path.join(__dirname, 'partials', 'header.html');
 const footerPath = path.join(__dirname, 'partials', 'footer.html');
 
-const headerHtml = fs.readFileSync(headerPath, 'utf8');
-const footerHtml = fs.readFileSync(footerPath, 'utf8');
+const headerHtml = fs.readFileSync(headerPath, 'utf8').trim();
+const footerHtml = fs.readFileSync(footerPath, 'utf8').trim();
 
 function fixLinks(html, depth) {
     const prefix = depth === 0 ? '' : '../';
@@ -16,19 +16,31 @@ function fixLinks(html, depth) {
     return fixed;
 }
 
-const rootFiles = ['index.html', 'about.html', 'products.html', 'estimator.html', 'gallery.html', 'contact.html'];
+const rootFiles = ['index.html', 'about.html', 'products.html', 'estimator.html', 'gallery.html', 'contact.html', 'woodworks.html'];
 const productFiles = ['aac-blocks.html', 'plumbing-sanitary.html', 'timber-doors.html', 'roofing-sheets.html', 'hardware-fittings.html'];
 
 function processFile(filePath, depth) {
+    if (!fs.existsSync(filePath)) {
+        console.log('Skipping non-existent file:', filePath);
+        return;
+    }
     let content = fs.readFileSync(filePath, 'utf8');
     
     // Process Header
     const localHeader = fixLinks(headerHtml, depth);
-    content = content.replace('<div id="site-header"></div>', `<div id="site-header">\n${localHeader}\n</div>`);
+    if (content.includes('<div id="site-header"></div>')) {
+        content = content.replace('<div id="site-header"></div>', `<div id="site-header">\n${localHeader}\n</div>`);
+    } else {
+        content = content.replace(/<div id="site-header">[\s\S]*?<\/nav>\s*<\/div>/, `<div id="site-header">\n${localHeader}\n</div>`);
+    }
     
     // Process Footer
     const localFooter = fixLinks(footerHtml, depth);
-    content = content.replace('<div id="site-footer"></div>', `<div id="site-footer">\n${localFooter}\n</div>`);
+    if (content.includes('<div id="site-footer"></div>')) {
+        content = content.replace('<div id="site-footer"></div>', `<div id="site-footer">\n${localFooter}\n</div>`);
+    } else {
+        content = content.replace(/<div id="site-footer">[\s\S]*?<\/footer>\s*<\/div>/, `<div id="site-footer">\n${localFooter}\n</div>`);
+    }
     
     fs.writeFileSync(filePath, content, 'utf8');
     console.log('Processed:', filePath);
@@ -44,18 +56,4 @@ productFiles.forEach(f => {
     processFile(path.join(__dirname, 'products', f), 1);
 });
 
-// Update include.js to remove fetch logic
-const includeJsPath = path.join(__dirname, 'js', 'include.js');
-let includeJs = fs.readFileSync(includeJsPath, 'utf8');
-includeJs = includeJs.replace(/const loadPartial = [\s\S]*?\]\)\.then\(\(\) => \{/, `
-  // Header and footer are now inlined. Just run initialization.
-  const init = () => {
-`);
-includeJs = includeJs.replace(/    \/\/ Let the rest of the page \(main\.js\) know partials are ready\n    document\.dispatchEvent\(new CustomEvent\('partialsLoaded'\)\);\n  \}\);/g, `
-    // Let the rest of the page (main.js) know partials are ready
-    document.dispatchEvent(new CustomEvent('partialsLoaded'));
-  };
-  init();
-`);
-fs.writeFileSync(includeJsPath, includeJs, 'utf8');
-console.log('Updated include.js');
+console.log('Finished updating inlined partials.');
