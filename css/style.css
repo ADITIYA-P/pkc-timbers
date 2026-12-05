@@ -1,44 +1,44 @@
 /* ==========================================================================
-   PKC TIMBERS & HARDWARES — PREMIUM ARCHITECTURAL TIMBER & SHOWROOM DESIGN SYSTEM
+   PKC TIMBERS & HARDWARES — MODERN ARCHITECTURAL & SHOWROOM DESIGN SYSTEM
    Location: Sembanarkoil, Mayiladuthurai District, Tamil Nadu
-   Palette: Deep Walnut Brown, Dark Charcoal, Warm Ivory, Restrained Antique Brass
+   Palette: Crisp Alabaster, Architectural Slate, Deep Navy, Warm Teak Gold
    ========================================================================== */
 
 :root {
-  /* Core Architectural Colors */
-  --bg-dark: #0F0C0A;               /* Deep Walnut Charcoal */
-  --bg-surface: #171310;            /* Rich Walnut Timber Slate */
-  --bg-surface-elevated: #211B17;   /* Elevated Card Surface */
-  --bg-surface-accent: #2A231D;     /* Warm Timber Accent */
+  /* Core Architectural Surfaces (Light Professional Theme) */
+  --bg-dark: #F8FAFC;               /* Crisp Alabaster Canvas */
+  --bg-surface: #FFFFFF;            /* Pure White Card & Section Surface */
+  --bg-surface-elevated: #FFFFFF;   /* Elevated Card Surface */
+  --bg-surface-accent: #F1F5F9;     /* Soft Slate Tint */
   
-  /* Wood Tones & Warm Undertones */
-  --wood-walnut: #281D15;
-  --wood-teak: #6D4321;
-  --wood-warmth: rgba(109, 67, 33, 0.15);
+  /* Wood Tones & Architectural Undertones */
+  --wood-walnut: #1E293B;           /* Deep Slate Charcoal */
+  --wood-teak: #9A6B2F;             /* Warm Architectural Teak */
+  --wood-warmth: rgba(154, 107, 47, 0.08);
 
-  /* Antique Brass & Muted Gold */
-  --brass-primary: #C5A059;         /* Antique Brass */
-  --brass-light: #DFC082;           /* Champagne Gold */
-  --brass-dark: #9A7737;            /* Deep Burnished Brass */
-  --brass-subtle: rgba(197, 160, 89, 0.14);
-  --brass-glow: rgba(197, 160, 89, 0.22);
-  --brass-rgb: 197, 160, 89;
+  /* Refined Teak Gold & Amber Accent */
+  --brass-primary: #B45309;         /* Rich Architectural Amber-Teak */
+  --brass-light: #D97706;           /* Warm Gold Accent */
+  --brass-dark: #92400E;            /* Deep Burnished Teak */
+  --brass-subtle: rgba(180, 83, 9, 0.09);
+  --brass-glow: rgba(180, 83, 9, 0.16);
+  --brass-rgb: 180, 83, 9;
 
   /* Typography Colors */
-  --text-primary: #FAF6EF;          /* Warm Ivory (Crisp, High Contrast) */
-  --text-secondary: #D4C9BC;        /* Soft Cream Ivory */
-  --text-muted: #9E9182;            /* Subdued Warm Sand */
+  --text-primary: #0F172A;          /* Deep Architectural Slate (High Contrast) */
+  --text-secondary: #334155;        /* Crisp Charcoal Slate */
+  --text-muted: #64748B;            /* Balanced Muted Slate */
 
   /* Structural Borders */
-  --border-subtle: 1px solid rgba(250, 246, 239, 0.08);
-  --border-brass: 1px solid rgba(197, 160, 89, 0.2);
-  --border-brass-bright: 1px solid rgba(197, 160, 89, 0.45);
+  --border-subtle: 1px solid rgba(15, 23, 42, 0.08);
+  --border-brass: 1px solid rgba(180, 83, 9, 0.22);
+  --border-brass-bright: 1px solid rgba(180, 83, 9, 0.45);
 
   /* Shadows */
-  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 16px 36px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 24px 50px rgba(0, 0, 0, 0.7);
-  --shadow-brass: 0 8px 25px rgba(197, 160, 89, 0.18);
+  --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
+  --shadow-brass: 0 8px 22px rgba(180, 83, 9, 0.2);
 
   /* Transitions */
   --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
@@ -143,7 +143,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .text-brass-gradient {
-  background: linear-gradient(135deg, #FAF6EF 15%, var(--brass-primary) 65%, var(--brass-light) 100%);
+  background: linear-gradient(135deg, #0F172A 10%, var(--brass-primary) 60%, var(--brass-light) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -175,8 +175,8 @@ h1, h2, h3, h4, h5, h6,
    Buttons & Links
    -------------------------------------------------------------------------- */
 .btn-premium-gold {
-  background: linear-gradient(135deg, var(--brass-primary) 0%, #A5803C 100%);
-  color: #0F0C0A !important;
+  background: linear-gradient(135deg, var(--brass-primary) 0%, var(--brass-dark) 100%);
+  color: #FFFFFF !important;
   padding: 13px 28px;
   border-radius: 8px;
   font-family: 'Outfit', sans-serif;
@@ -184,7 +184,7 @@ h1, h2, h3, h4, h5, h6,
   font-size: 0.92rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  border: 1px solid var(--brass-light);
+  border: 1px solid var(--brass-primary);
   display: inline-flex;
   align-items: center;
   gap: 10px;
@@ -196,9 +196,9 @@ h1, h2, h3, h4, h5, h6,
 
 .btn-premium-gold:hover {
   background: linear-gradient(135deg, var(--brass-light) 0%, var(--brass-primary) 100%);
-  color: #0F0C0A !important;
+  color: #FFFFFF !important;
   transform: translateY(-2px);
-  box-shadow: 0 10px 24px rgba(197, 160, 89, 0.35);
+  box-shadow: 0 10px 24px rgba(180, 83, 9, 0.28);
 }
 
 .btn-premium-outline {
@@ -283,14 +283,14 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .navbar-transparent {
-  background: rgba(15, 12, 10, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid rgba(197, 160, 89, 0.1);
 }
 
 .navbar-scrolled {
-  background: rgba(15, 12, 10, 0.96);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   padding: 0.75rem 0;
@@ -308,7 +308,7 @@ h1, h2, h3, h4, h5, h6,
 .brand-icon {
   width: 38px;
   height: 38px;
-  background: linear-gradient(135deg, var(--wood-walnut) 0%, #15100C 100%);
+  background: linear-gradient(135deg, var(--wood-walnut) 0%, #0F172A 100%);
   border: 1px solid var(--brass-primary);
   border-radius: 8px;
   display: flex;
@@ -452,7 +452,7 @@ h1, h2, h3, h4, h5, h6,
   }
   .nav-link {
     padding: 10px 0 !important;
-    border-bottom: 1px solid rgba(250, 246, 239, 0.05);
+    border-bottom: 1px solid rgba(15, 23, 42, 0.06);
   }
   .nav-link::after {
     display: none;
@@ -493,7 +493,7 @@ h1, h2, h3, h4, h5, h6,
 .hero-vignette {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 75% 40%, rgba(20, 16, 13, 0.3) 0%, rgba(15, 12, 10, 0.88) 55%, var(--bg-dark) 100%);
+  background: radial-gradient(circle at 75% 40%, rgba(248, 250, 252, 0.55) 0%, rgba(255, 255, 255, 0.92) 55%, var(--bg-dark) 100%);
   z-index: 1;
 }
 
@@ -525,7 +525,7 @@ h1, h2, h3, h4, h5, h6,
   bottom: 16px;
   left: 16px;
   right: 16px;
-  background: rgba(15, 12, 10, 0.9);
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(197, 160, 89, 0.25);
@@ -559,7 +559,7 @@ h1, h2, h3, h4, h5, h6,
   position: relative;
   padding-top: 145px;
   padding-bottom: 70px;
-  background: linear-gradient(180deg, rgba(23, 19, 16, 0.95) 0%, var(--bg-dark) 100%);
+  background: linear-gradient(180deg, rgba(241, 245, 249, 0.95) 0%, var(--bg-dark) 100%);
   border-bottom: 1px solid rgba(197, 160, 89, 0.15);
 }
 
@@ -688,7 +688,7 @@ h1, h2, h3, h4, h5, h6,
   aspect-ratio: 16/10;
   overflow: hidden;
   position: relative;
-  background: #14100D;
+  background: #F8FAFC;
 }
 
 .product-img-container img {
@@ -706,7 +706,7 @@ h1, h2, h3, h4, h5, h6,
   position: absolute;
   top: 14px;
   right: 14px;
-  background: rgba(15, 12, 10, 0.88);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(197, 160, 89, 0.3);
   color: var(--brass-light);
   padding: 4px 12px;
@@ -776,7 +776,7 @@ h1, h2, h3, h4, h5, h6,
 .catalog-tab-btn.active {
   background: var(--brass-primary);
   border-color: var(--brass-light);
-  color: #0F0C0A;
+  color: #FFFFFF;
   box-shadow: 0 4px 14px rgba(197, 160, 89, 0.3);
   transform: translateY(-2px);
 }
@@ -808,7 +808,7 @@ h1, h2, h3, h4, h5, h6,
   align-items: flex-start;
   gap: 14px;
   padding: 14px 0;
-  border-bottom: 1px solid rgba(250, 246, 239, 0.07);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
 }
 
 .spec-list li:last-child {
@@ -989,7 +989,7 @@ h1, h2, h3, h4, h5, h6,
   width: 100%;
   height: 6px;
   border-radius: 4px;
-  background: rgba(250, 246, 239, 0.1);
+  background: rgba(15, 23, 42, 0.08);
   outline: none;
 }
 
@@ -999,7 +999,7 @@ h1, h2, h3, h4, h5, h6,
   height: 20px;
   border-radius: 50%;
   background: var(--brass-primary);
-  border: 2px solid #0F0C0A;
+  border: 2px solid #FFFFFF;
   cursor: pointer;
   box-shadow: 0 0 10px rgba(197, 160, 89, 0.45);
   transition: transform 0.1s;
@@ -1010,7 +1010,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .estimator-select {
-  background: #120E0C;
+  background: #F8FAFC;
   border: 1px solid rgba(197, 160, 89, 0.25);
   border-radius: 8px;
   color: var(--text-primary);
@@ -1028,7 +1028,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .estimator-result-card {
-  background: #120E0C;
+  background: #F8FAFC;
   border-radius: 12px;
   border: 1px dashed rgba(197, 160, 89, 0.35);
   padding: 34px 26px;
@@ -1066,7 +1066,7 @@ h1, h2, h3, h4, h5, h6,
   border-radius: 10px;
   cursor: pointer;
   border: 1px solid rgba(197, 160, 89, 0.15);
-  background: #14100D;
+  background: #F8FAFC;
 }
 
 .gallery-item img {
@@ -1084,7 +1084,7 @@ h1, h2, h3, h4, h5, h6,
   position: absolute;
   inset: auto 0 0 0;
   padding: 14px;
-  background: linear-gradient(to top, rgba(15, 12, 10, 0.92), transparent);
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.85), transparent);
   font-size: 0.88rem;
   font-family: 'Outfit', sans-serif;
   font-weight: 600;
@@ -1108,7 +1108,7 @@ h1, h2, h3, h4, h5, h6,
 .lightbox-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(15, 12, 10, 0.96);
+  background: rgba(255, 255, 255, 0.98);
   backdrop-filter: blur(12px);
   z-index: 2000;
   display: none;
@@ -1219,7 +1219,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .contact-form-glass .form-control {
-  background: #120E0C;
+  background: #F8FAFC;
   border: 1px solid rgba(197, 160, 89, 0.2);
   border-radius: 8px;
   color: var(--text-primary);
@@ -1229,7 +1229,7 @@ h1, h2, h3, h4, h5, h6,
 }
 
 .contact-form-glass .form-control:focus {
-  background: #17120F;
+  background: #FFFFFF;
   border-color: var(--brass-primary);
   box-shadow: 0 0 12px rgba(197, 160, 89, 0.18);
   color: var(--text-primary);
@@ -1338,7 +1338,7 @@ h1, h2, h3, h4, h5, h6,
    -------------------------------------------------------------------------- */
 footer {
   border-top: 1px solid rgba(197, 160, 89, 0.18);
-  background: #0A0806;
+  background: #F1F5F9;
   padding: 70px 0 30px 0;
 }
 
@@ -1372,7 +1372,7 @@ footer {
 
 .social-icon-link:hover {
   background: var(--brass-primary);
-  color: #0F0C0A;
+  color: #FFFFFF;
   transform: translateY(-3px);
 }
 
@@ -1477,4 +1477,22 @@ footer {
     height: 32px;
     font-size: 0.95rem;
   }
+}
+
+/* ==========================================================================
+   Light Theme Overrides for Bootstrap Utility Classes
+   ========================================================================== */
+.text-white {
+  color: var(--text-primary) !important;
+}
+
+/* Preserve white text on dark/colored overlays & buttons */
+.btn-premium-gold,
+.btn-premium-gold *,
+.gallery-overlay,
+.gallery-overlay *,
+.floating-whatsapp,
+.floating-whatsapp *,
+.badge-popular {
+  color: #FFFFFF !important;
 }
