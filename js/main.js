@@ -55,4 +55,10 @@ document.addEventListener('DOMContentLoaded', () => {
       openWhatsApp(msg);
     });
   });
+
+  // 4. Dynamic copyright year
+  const currentYear = new Date().getFullYear();
+  document.querySelectorAll('.copyright-year').forEach(el => {
+    el.textContent = currentYear;
+  });
 });
