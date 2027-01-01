@@ -11,20 +11,30 @@ document.addEventListener('DOMContentLoaded', () => {
       if (activeLink) activeLink.classList.add('active');
     }
 
-    // Navbar scroll state
+    // Navbar scroll state (rAF-throttled, only mutates DOM when state changes)
     const navbar = document.querySelector('.navbar');
-    const handleScroll = () => {
+    let wasScrolled = null;
+    let ticking = false;
+
+    const updateNavbarState = () => {
+      ticking = false;
       if (!navbar) return;
-      if (window.scrollY > 30) {
-        navbar.classList.add('navbar-scrolled');
-        navbar.classList.remove('navbar-transparent');
-      } else {
-        navbar.classList.remove('navbar-scrolled');
-        navbar.classList.add('navbar-transparent');
+      const isScrolled = window.scrollY > 30;
+      if (isScrolled === wasScrolled) return;
+      wasScrolled = isScrolled;
+      navbar.classList.toggle('navbar-scrolled', isScrolled);
+      navbar.classList.toggle('navbar-transparent', !isScrolled);
+    };
+
+    const handleScroll = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateNavbarState);
       }
     };
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
+    updateNavbarState();
 
     // Close mobile menu after a nav link is tapped (skip dropdown toggles like Materials)
     document.querySelectorAll('#navbarNav .nav-link:not(.dropdown-toggle), #navbarNav .dropdown-item').forEach(link => {

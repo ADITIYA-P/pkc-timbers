@@ -1,16 +1,34 @@
 document.addEventListener('DOMContentLoaded', () => {
 
-  // 1. Intersection Observer for scroll reveal animations
-  const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -60px 0px' };
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('animate-visible');
-        observer.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-  document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+  // 1. Intersection Observer for scroll reveal animations (respects prefers-reduced-motion)
+  const animatedEls = document.querySelectorAll('.animate-on-scroll');
+  const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    animatedEls.forEach(el => el.classList.add('animate-visible'));
+  } else if (animatedEls.length) {
+    const observerOptions = { threshold: 0.1, rootMargin: '0px 0px -60px 0px' };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+    animatedEls.forEach(el => observer.observe(el));
+
+    // Reveal-safe fallback for elements already in viewport
+    window.setTimeout(() => {
+      document.querySelectorAll('.animate-on-scroll:not(.animate-visible)').forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight) {
+          el.classList.add('animate-visible');
+          observer.unobserve(el);
+        }
+      });
+    }, 1200);
+  }
 
   // 2. Smooth scroll for in-page anchor links only (e.g. #products on the current page)
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -28,7 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // 3. WhatsApp inquiry buttons (data-product attribute drives the message)
   const targetPhone = '919787311442';
   const openWhatsApp = (message) => {
-    window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`, '_blank');
+    window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
   document.querySelectorAll('.whatsapp-inquire-btn').forEach(btn => {
     btn.addEventListener('click', function () {
@@ -37,12 +55,4 @@ document.addEventListener('DOMContentLoaded', () => {
       openWhatsApp(msg);
     });
   });
-
-  // 4. Reveal-safe fallback: if IntersectionObserver never fires (e.g. no-JS edge cases)
-  window.setTimeout(() => {
-    document.querySelectorAll('.animate-on-scroll:not(.animate-visible)').forEach(el => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight) el.classList.add('animate-visible');
-    });
-  }, 1200);
 });

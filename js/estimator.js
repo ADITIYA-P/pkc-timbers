@@ -45,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const updateEstimatorUI = () => {
     const spec = specs[materialDropdown.value];
+    if (!spec) return;
     slider1.min = spec.slider1.min; slider1.max = spec.slider1.max; slider1.value = spec.slider1.val;
     slider2.min = spec.slider2.min; slider2.max = spec.slider2.max; slider2.value = spec.slider2.val;
     slider1Title.textContent = spec.slider1.title;
@@ -53,11 +54,18 @@ document.addEventListener('DOMContentLoaded', () => {
     calculateEstimate();
   };
 
+  const clampValue = (val, min, max, fallback) => {
+    const parsed = parseInt(val, 10);
+    if (!Number.isFinite(parsed)) return fallback;
+    return Math.min(Math.max(parsed, min), max);
+  };
+
   const calculateEstimate = () => {
     const selected = materialDropdown.value;
     const spec = specs[selected];
-    const val1 = parseInt(slider1.value, 10);
-    const val2 = parseInt(slider2.value, 10);
+    if (!spec) return;
+    const val1 = clampValue(slider1.value, spec.slider1.min, spec.slider1.max, spec.slider1.val);
+    const val2 = clampValue(slider2.value, spec.slider2.min, spec.slider2.max, spec.slider2.val);
     slider1Bubble.textContent = val1 + (selected === 'doors' ? ' openings' : spec.slider1.suffix);
     slider2Bubble.textContent = val2 + (selected === 'doors' ? ' openings' : spec.slider2.suffix);
     const result = spec.calculate(val1, val2);
@@ -75,11 +83,11 @@ document.addEventListener('DOMContentLoaded', () => {
       const selectedMat = materialDropdown.options[materialDropdown.selectedIndex].text;
       const message = `Hello PKC Timbers, I computed a material requirement using your online Estimator tool:\n\n` +
         `• Material Type: ${selectedMat}\n` +
-        `• ${slider1Title.textContent}: ${slider1.value}\n` +
-        `• ${slider2Title.textContent}: ${slider2.value}\n\n` +
+        `• ${slider1Title.textContent}: ${slider1Bubble.textContent}\n` +
+        `• ${slider2Title.textContent}: ${slider2Bubble.textContent}\n\n` +
         `• Estimated Requirement: *${outputNumber.textContent}*\n\n` +
         `Please provide a bulk commercial quote and availability information for this order. Thank you!`;
-      window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`, '_blank');
+      window.open(`https://wa.me/${targetPhone}?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
     });
   }
 });
